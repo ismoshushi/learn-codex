@@ -5,6 +5,7 @@ type NavItem = {
   href: string;
   label: string;
   external?: boolean;
+  primary?: boolean;
 };
 
 const extraNavItems: NavItem[] = [
@@ -37,9 +38,6 @@ export function SiteHeader() {
 
         <nav className="flex flex-wrap items-center justify-end gap-3 text-sm text-slate-300">
           {navItems.map((item) => {
-            const isPrimary = item.external;
-            const label = item.external ? "体验 Codex" : item.label;
-
             return (
               <Link
                 key={`${item.label}-${item.href}`}
@@ -47,12 +45,12 @@ export function SiteHeader() {
                 target={item.external ? "_blank" : undefined}
                 rel={item.external ? "noreferrer" : undefined}
                 className={
-                  isPrimary
+                  item.primary
                     ? "inline-flex items-center rounded-full bg-orange-400 px-5 py-2.5 font-semibold text-slate-950 transition hover:bg-orange-300"
                     : "px-2 py-1 transition hover:text-white"
                 }
               >
-                {label}
+                {item.label}
               </Link>
             );
           })}
